@@ -4,7 +4,6 @@ import Header from "./components/Header";
 import Results from "./components/Results";
 import UserInput from "./components/UserInput";
 
-
 function App() {
   const [UserInput, setUserInput] = useState({
       initialInvestment: 10000,
@@ -17,15 +16,15 @@ function App() {
       setUserInput(prevUserInput => {
           return {
               ...prevUserInput,
-              [inputIdentifier]: newValue
+              [inputIdentifier]: +newValue
           }
       });
   }
   return (
     <>
       <Header />
-      <UserInput userInput={userInput} onChange={handleChange}  />
-      <Results />
+      <UserInput userInput={UserInput} onChange={handleChange}  />
+      <Results input={UserInput} />
     </>
   )
 }
