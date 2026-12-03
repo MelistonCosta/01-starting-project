@@ -11,7 +11,8 @@ export default function UserInput() {
     function handleChange(inputIdentifier, newValue) {
         setUserInput(prevUserInput => {
             return {
-                ...prevUserInput, 
+                ...prevUserInput,
+                [inputIdentifier]: newValue
             }
         });
     }
@@ -21,21 +22,21 @@ export default function UserInput() {
             <div className="input-group">
                 <p>
                     <label>Initial Investment</label>
-                    <input type="number" required />
+                    <input type="number" required onChange={(event) => handleChange('initialInvestment', )} />
                 </p>
                 <p>
                     <label>Annual Investment</label>
-                    <input type="number" required />
+                    <input type="number" required onChange={(event) => handleChange()} />
                 </p>
             </div>
             <div className="input-group">
                 <p>
                     <label>Expected Return</label>
-                    <input type="number" required />
+                    <input type="number" required onChange={(event) => handleChange()} />
                 </p>
                 <p>
                     <label>Duration</label>
-                    <input type="number" required />
+                    <input type="number" required onChange={(event) => handleChange()} />
                 </p>
             </div>
         </section>
