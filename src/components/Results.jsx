@@ -1,8 +1,8 @@
+import { calculateInvestmentResults } from '../util/investment'
 export default function Results({ input }) {
-    console.log(input)
+    calculateInvestmentResults(input);
     return (
-        <p>
-            Initial Investment: {input.initialInvestment}
-        </p>
+        <>
+        </>
     )
 }
