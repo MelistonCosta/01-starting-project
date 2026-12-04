@@ -1,6 +1,6 @@
 import { calculateInvestmentResults } from '../util/investment'
 export default function Results({ input }) {
-    calculateInvestmentResults(input);
+    const resultsData = calculateInvestmentResults(input);
     return (
         <>
         </>
