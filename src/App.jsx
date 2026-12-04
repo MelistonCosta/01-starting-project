@@ -24,7 +24,7 @@ function App() {
     <>
       <Header />
       <UserInput userInput={userInput} onChange={handleChange}  />
-      <Results input={UserInput} />
+      <Results input={userInput} />
     </>
   )
 }
