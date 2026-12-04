@@ -1,4 +1,4 @@
-import { calculateInvestmentResults } from '../util/investment'
+import { calculateInvestmentResults, formatter } from '../util/investment'
 export default function Results({ input }) {
     const resultsData = calculateInvestmentResults(input);
     return (
@@ -13,7 +13,17 @@ export default function Results({ input }) {
                 </tr>
             </thead>
             <tbody>
-                {resultsData}
+                {resultsData.map((yearData) => {
+                    return (
+                        <tr key={yearData.year}>
+                            <td>{yearData.year}</td>
+                            <td>{formatter.format(yearData.valueEndOfYear)}</td>
+                            <td>{formatter.format(yearData.interest)}</td>
+                            <td>{formatter.format(yearData.annualInvestment)}</td>
+                            <td>{formatter.format(yearData.annualInvestment)}</td>
+                        </tr>
+                    );
+                })}
             </tbody>
         </table>
     )
