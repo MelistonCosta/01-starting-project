@@ -12,6 +12,8 @@ function App() {
       duration: 10
   });
   
+  const inputIsValid = 
+
   function handleChange(inputIdentifier, newValue) {
       setUserInput(prevUserInput => {
           return {
